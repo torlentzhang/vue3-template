@@ -1,2 +1,7 @@
 allowBuilds:
-  cypress: set this to true or false
+  '@parcel/watcher': true
+  cypress: true
+
+packageConfigs:
+  'yb-front-vue3':
+    saveExact: true

@@ -4,6 +4,9 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import vueDevTools from 'vite-plugin-vue-devtools'
+import IconsResolver from 'unplugin-icons/resolver'
+import Icons from 'unplugin-icons/vite'
+import Components from 'unplugin-vue-components/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -11,6 +14,16 @@ export default defineConfig({
     vue(),
     vueJsx(),
     vueDevTools(),
+    Components({
+      resolvers: [
+        IconsResolver({
+          prefix: 'icon',
+        }),
+      ],
+    }),
+    Icons({
+      autoInstall: true,
+    }),
   ],
   resolve: {
     alias: {
