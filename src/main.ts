@@ -1,4 +1,3 @@
-import './assets/main.css'
 import 'reset-css/reset.css'
 
 import { createApp } from 'vue'
