@@ -8,6 +8,4 @@ defineOptions({ name: 'index' })
   <h1 class="text-3xl font-bold underline">Hello tailWind!</h1>
 </template>
 
-<style scoped>
-@import 'tailwindcss';
-</style>
+<style scoped></style>
