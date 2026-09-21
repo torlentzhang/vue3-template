@@ -20,13 +20,13 @@
   },
   "dependencies": {
     "pinia": "4.0.2",
-    "reset-css": "5.0.2",
     "vue": "3.5.41",
     "vue-router": "5.2.0"
   },
   "devDependencies": {
     "@iconify-json/mdi": "1.2.3",
     "@iconify/json": "2.2.528",
+    "@tailwindcss/vite": "4.3.3",
     "@tsconfig/node22": "22.0.6",
     "@types/jsdom": "28.0.3",
     "@types/node": "24.13.3",
@@ -49,10 +49,10 @@
     "prettier": "3.9.5",
     "sass": "1.104.1",
     "start-server-and-test": "3.0.12",
+    "tailwindcss": "4.3.3",
     "typescript": "6.0.3",
     "unplugin-icons": "24.0.0",
     "unplugin-vue-components": "32.1.0",
-    "unplugin-vue-router": "0.19.2",
     "vite": "8.2.1",
     "vite-plugin-vue-devtools": "8.2.1",
     "vitest": "4.1.10",
