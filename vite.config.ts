@@ -1,14 +1,18 @@
 import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
-import VueRouter from 'vue-router/vite'
+
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import vueDevTools from 'vite-plugin-vue-devtools'
-import UnoCSS from 'unocss/vite'
-import IconsResolver from 'unplugin-icons/resolver'
-import Icons from 'unplugin-icons/vite'
+
+import VueRouter from 'vue-router/vite'
+import VueMacros from 'vue-macros/vite'
 import Components from 'unplugin-vue-components/vite'
+import AutoImport from 'unplugin-auto-import/vite'
+import Layouts from 'vite-plugin-vue-layouts-next'
+
+import UnoCSS from 'unocss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -22,19 +26,42 @@ export default defineConfig({
         },
       ],
     }),
-    vue(),
-    vueJsx(),
-    vueDevTools(),
-    UnoCSS(),
-    Components({
-      resolvers: [
-        IconsResolver({
-          prefix: 'icon',
-        }),
+    // API自动导入插件
+    AutoImport({
+      /* options */
+      // targets to transform
+      include: [
+        /\.[tj]sx?$/, // .ts, .tsx, .js, .jsx
+        /\.vue$/,
+        /\.vue\?vue/, // .vue
+        /\.vue\.[tj]sx?\?vue/, // .vue (vue-loader with experimentalInlineMatchResource enabled)
+        /\.md$/, // .md
+      ],
+
+      // global imports to register
+      imports: [
+        // presets
+        'vue',
+        'vue-router',
+        '@vueuse/core',
       ],
     }),
-    Icons({
-      autoInstall: true,
+    // Vue宏插件
+    VueMacros({
+      plugins: {
+        vue: vue(),
+        vueJsx: vueJsx(),
+      },
+    }),
+    vueDevTools(),
+    UnoCSS(),
+    // 组件自动注册插件
+    Components({
+      resolvers: [],
+    }),
+    Layouts({
+      layoutsDirs: 'src/layouts',
+      defaultLayout: 'default-layout',
     }),
   ],
   resolve: {
