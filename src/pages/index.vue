@@ -1,19 +1,12 @@
 <script lang="ts" setup>
-import Child from './child.vue'
-
 const msg = ref('hello world')
-
-const handleClick = (num: number) => {
-  console.log('index click', num)
-}
 
 defineOptions({ name: 'index' })
 </script>
 
 <template>
-  <div>index</div>
+  <div>{{ msg }}</div>
   <router-link to="/myhome">myhome</router-link>
-  <HelloWorld :msg="msg"></HelloWorld>
 
   <!-- A basic anchor icon from Phosphor icons -->
   <div class="i-ph-anchor-simple-thin" />
@@ -26,7 +19,7 @@ defineOptions({ name: 'index' })
   <!-- Twemoji of laugh, turns to tear on hovering -->
   <div class="i-twemoji-grinning-face-with-smiling-eyes hover:i-twemoji-face-with-tears-of-joy" />
 
-  <Child @add-number="handleClick"></Child>
+  <ReloadPrompt></ReloadPrompt>
 </template>
 
 <style scoped></style>

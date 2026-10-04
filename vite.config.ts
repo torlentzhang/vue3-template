@@ -14,6 +14,9 @@ import Layouts from 'vite-plugin-vue-layouts-next'
 
 import UnoCSS from 'unocss/vite'
 
+import { VitePWA } from 'vite-plugin-pwa'
+import { viteMockServe } from 'vite-plugin-mock'
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -59,9 +62,17 @@ export default defineConfig({
     Components({
       resolvers: [],
     }),
+    // 布局插件
     Layouts({
       layoutsDirs: 'src/layouts',
       defaultLayout: 'default-layout',
+    }),
+    // PWA插件
+    VitePWA(),
+    // Mock插件
+    viteMockServe({
+      mockPath: 'mock',
+      enable: true,
     }),
   ],
   resolve: {

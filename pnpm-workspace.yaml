@@ -4,6 +4,7 @@ overrides:
 allowBuilds:
   '@parcel/watcher': true
   cypress: true
+  esbuild: true
 
 packageConfigs:
   'yb-front-vue3':
