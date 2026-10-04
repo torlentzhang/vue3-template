@@ -1,25 +1,25 @@
 <script lang="ts" setup>
-const msg = ref('hello world')
+import { registerSW } from 'virtual:pwa-register'
+
+onMounted(() => {
+  registerSW({
+    immediate: true,
+    onRegisteredSW(_url, registration) {
+      setInterval(
+        () => {
+          registration?.update()
+        },
+        60 * 60 * 1000,
+      )
+    },
+  })
+})
 
 defineOptions({ name: 'index' })
 </script>
 
 <template>
-  <div>{{ msg }}</div>
-  <router-link to="/myhome">myhome</router-link>
-
-  <!-- A basic anchor icon from Phosphor icons -->
-  <div class="i-ph-anchor-simple-thin" />
-  <!-- An orange alarm from Material Design Icons -->
-  <div class="i-mdi-alarm text-orange-400" />
-  <!-- A large Vue logo -->
-  <div class="i-logos-vue text-3xl" />
-  <!-- Sun in light mode, Moon in dark mode, from Carbon -->
-  <button class="i-carbon-sun dark:i-carbon-moon" />
-  <!-- Twemoji of laugh, turns to tear on hovering -->
-  <div class="i-twemoji-grinning-face-with-smiling-eyes hover:i-twemoji-face-with-tears-of-joy" />
-
-  <ReloadPrompt></ReloadPrompt>
+  <div>home</div>
 </template>
 
 <style scoped></style>

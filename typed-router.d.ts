@@ -38,16 +38,16 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/child': RouteRecordInfo<
-      '/child',
-      '/child',
-      Record<never, never>,
-      Record<never, never>,
+    '/[...path]': RouteRecordInfo<
+      '/[...path]',
+      '/:path(.*)',
+      { path: ParamValue<true> },
+      { path: ParamValue<false> },
       | never
     >,
-    '/myhome': RouteRecordInfo<
-      '/myhome',
-      '/myhome',
+    '/about': RouteRecordInfo<
+      '/about',
+      '/about',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -73,17 +73,17 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/child.vue': {
+    'src/pages/[...path].vue': {
       routes:
-        | '/child'
+        | '/[...path]'
       views:
         | never
       pathParamNames:
-        | never
+        | 'path'
     }
-    'src/pages/myhome.vue': {
+    'src/pages/about.vue': {
       routes:
-        | '/myhome'
+        | '/about'
       views:
         | never
       pathParamNames:
