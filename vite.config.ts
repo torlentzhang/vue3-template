@@ -7,7 +7,6 @@ import vueJsx from '@vitejs/plugin-vue-jsx'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
 import VueRouter from 'vue-router/vite'
-import VueMacros from 'vue-macros/vite'
 import Components from 'unplugin-vue-components/vite'
 import AutoImport from 'unplugin-auto-import/vite'
 import Layouts from 'vite-plugin-vue-layouts-next'
@@ -49,13 +48,8 @@ export default defineConfig({
         '@vueuse/core',
       ],
     }),
-    // Vue宏插件
-    VueMacros({
-      plugins: {
-        vue: vue(),
-        vueJsx: vueJsx(),
-      },
-    }),
+    vue(),
+    vueJsx(),
     vueDevTools(),
     UnoCSS(),
     // 组件自动注册插件
